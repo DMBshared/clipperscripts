@@ -1,0 +1,61 @@
+{
+  "_note": "Posting settings. Your channels, folders and posting times are in ../clipper/config.json; keys are in ../clipper/.env. Nothing here is secret.",
+  "editorConfig": "../clipper/config.json",
+  "services": {
+    "buffer": {
+      "enabled": false
+    },
+    "zernio": {
+      "enabled": false
+    }
+  },
+  "youtube": {
+    "privacyStatus": "private",
+    "categoryId": "22"
+  },
+  "longform": {
+    "maxPerDay": 1,
+    "checkIntervalMinutes": 15
+  },
+  "voiceGate": {
+    "_note": "For people who use a voice changer: listens to every video for your real voice before it posts. Set it up with voicecheck/README.md, then set enabled to true. Two passes; a pass fails if any 3 s window scores >= hi or 2+ in a row score >= lo.",
+    "enabled": false,
+    "threads": 4,
+    "hi": 0.35,
+    "lo": 0.28,
+    "lookaheadShorts": 3,
+    "lookaheadLongform": 2
+  },
+  "social": {
+    "_note": "Optional. When a clip posts to YouTube, each account below that covers its channel takes it too, up to that account's daily cap. Add one block per TikTok / Instagram account. dryRun true = only log. profileId = the account's id in Buffer or Zernio.",
+    "dryRun": true,
+    "ramps": {
+      "tiktok": {
+        "startCeiling": 2,
+        "dailyMax": 5,
+        "days": 7
+      },
+      "instagram": {
+        "startCeiling": 2,
+        "dailyMax": 5,
+        "days": 7
+      }
+    },
+    "accounts": {
+      "tiktok-1": {
+        "service": "buffer",
+        "platform": "tiktok",
+        "channels": ["channel-1"],
+        "profileId": "",
+        "enabled": false
+      },
+      "instagram-1": {
+        "service": "zernio",
+        "platform": "instagram",
+        "channels": ["channel-1"],
+        "profileId": "",
+        "enabled": false
+      }
+    }
+  }
+}

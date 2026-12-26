@@ -1,0 +1,16 @@
+# Your voice profile and recordings are personal: never commit them.
+*.npz
+*.npy
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+*.aac
+*.mp4
+*.mkv
+recordings/
+venv/
+_model/
+__pycache__/

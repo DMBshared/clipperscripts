@@ -1,0 +1,12 @@
+{
+  "name": "clipper",
+  "version": "3.0.0",
+  "description": "OBS clip editor - makes shorts (vertical) and long-form videos. Posting lives in the separate uploader folder (Videos\\uploader).",
+  "main": "clipper.js",
+  "scripts": {
+    "start": "node clipper.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0"
+  }
+}

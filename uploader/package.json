@@ -1,0 +1,14 @@
+{
+  "name": "uploader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Posts the clipper editor's finished shorts (upload-queue folders) and long-form (READY sidecars) to YouTube on a per-channel cadence.",
+  "main": "poster.js",
+  "scripts": {
+    "start": "node poster.js",
+    "auth:youtube": "node tools.js auth-youtube"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}

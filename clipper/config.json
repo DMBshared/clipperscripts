@@ -1,0 +1,307 @@
+{
+  "channels": {
+    "channel-1": {
+      "accounts": ["(your channel 1 name here)"],
+      "about": "(what channel 1 is about here)",
+      "lookFor": "(what makes a good clip on channel 1 here)",
+      "shorts": {
+        "backgroundMusic": false,
+        "cutDeadAir": true,
+        "captions": true,
+        "muteSlurs": true,
+        "startAt": "firstSpeech"
+      },
+      "longform": {
+        "edit": "tight",
+        "maxMinutes": null,
+        "creditOriginal": false
+      },
+      "description": {
+        "mainHashtag": "#(your channel 1 hashtag here)",
+        "hashtags": [],
+        "lines": ["(your channel 1 description line here)"],
+        "takedownUrl": ""
+      },
+      "youtube": {
+        "categoryId": "22",
+        "tags": []
+      }
+    },
+    "channel-2": {
+      "accounts": ["(your channel 2 name here)"],
+      "about": "(what channel 2 is about here)",
+      "lookFor": "(what makes a good clip on channel 2 here)",
+      "shorts": {
+        "backgroundMusic": false,
+        "cutDeadAir": true,
+        "captions": true,
+        "muteSlurs": true,
+        "startAt": "firstSpeech"
+      },
+      "longform": {
+        "edit": "tight",
+        "maxMinutes": null,
+        "creditOriginal": false
+      },
+      "description": {
+        "mainHashtag": "#(your channel 2 hashtag here)",
+        "hashtags": [],
+        "lines": ["(your channel 2 description line here)"],
+        "takedownUrl": ""
+      },
+      "youtube": {
+        "categoryId": "22",
+        "tags": []
+      }
+    }
+  },
+  "watchPaths": ["~/Videos/Recordings", "~/Videos/Clips from long videos"],
+  "ffmpegPath": "ffmpeg",
+  "ffprobePath": "ffprobe",
+  "videoEncoder": "cpu",
+  "facecam": null,
+  "pcloud": {
+    "root": "~/Videos/Clipper Output",
+    "workDir": "~/Videos/_clipper-work/work",
+    "pendingDir": "~/Videos/_clipper-work/pending",
+    "sweepMinutes": 5,
+    "recycleRaws": false
+  },
+  "music": {
+    "dir": "~/Music/Background Music",
+    "volume": 0.05
+  },
+  "cta": {
+    "enabled": false,
+    "dir": "~/Pictures/Call To Action GIFs",
+    "start": 2.5,
+    "duration": 4,
+    "width": 300,
+    "bottomMargin": 70
+  },
+  "thumbnail": {
+    "enabled": true,
+    "facesDir": "~/Pictures/Thumbnail Faces"
+  },
+  "captions": {
+    "enabled": true,
+    "font": "Arial Black",
+    "base": "FFFFFF",
+    "highlight": "FFE23D",
+    "fontSize": 48,
+    "outline": 2,
+    "shadow": 2,
+    "marginV": 400,
+    "abTest": {
+      "enabled": false,
+      "burnPercent": 50
+    }
+  },
+  "titleCard": {
+    "enabled": true,
+    "font": "C:/Windows/Fonts/impact.ttf",
+    "seconds": 2.5,
+    "fontSize": 64,
+    "y": "h*0.13",
+    "wrapWords": 4
+  },
+  "corrections": {
+    "you tube": "YouTube"
+  },
+  "titlegen": {
+    "backends": [
+      {
+        "name": "main",
+        "url": "http://localhost:13305/v1/chat/completions",
+        "model": "Qwen3-8B-Hybrid",
+        "noThink": true,
+        "timeoutMs": 180000
+      },
+      {
+        "name": "backup",
+        "url": "http://localhost:13305/v1/chat/completions",
+        "model": "Llama-3.2-1B-Instruct-NPU"
+      }
+    ],
+    "timeoutCooldownMs": 600000,
+    "angles": [
+      {
+        "label": "provocative",
+        "prompt": "Frame it as a bold, specific claim, a direct question to the viewer, or a contradiction that opens a curiosity loop."
+      },
+      {
+        "label": "searchable",
+        "prompt": "Lead with a concrete result or clear value - the kind of specific words someone would actually search for."
+      },
+      {
+        "label": "contrast",
+        "prompt": "Point out what changed or what went wrong, using a specific detail from the transcript."
+      }
+    ],
+    "leakWords": ["gap", "gaps", "twist", "twists", "tension", "silence", "silent", "hook", "vibe", "vibes", "curiosity", "contradiction", "started", "ended"]
+  },
+  "whisper": {
+    "enabled": true,
+    "model": "large-v2",
+    "longformModel": "large-v2",
+    "device": "auto",
+    "language": "en",
+    "pythonBin": "python",
+    "maxWordsPerCue": 3,
+    "maxCueDuration": 1.5,
+    "vadThreshold": 0.25,
+    "servicePort": 8788,
+    "clipBackend": "cpu",
+    "npu": {
+      "server": "~/.cache/lemonade/bin/whispercpp/npu/whisper-server.exe",
+      "model": "(path to ggml-large-v3-turbo.bin here)",
+      "dtw": "large.v3.turbo",
+      "port": 8790,
+      "beamSize": 5
+    },
+    "idleMinutes": 10
+  },
+  "compress": {
+    "gapThreshold": 6,
+    "leadBuffer": 2,
+    "trailBuffer": 3,
+    "minCut": 1.5,
+    "silenceGate": true,
+    "silenceDb": -32,
+    "silenceMinDur": 0.3,
+    "silenceMinCut": 0.5
+  },
+  "dedup": {
+    "windowSeconds": 10
+  },
+  "minShortSeconds": 8,
+  "pruneAfterPost": true,
+  "dashboard": {
+    "port": 8787
+  },
+  "diskGuard": {
+    "checkMinutes": 5,
+    "warnGB": 50,
+    "prune": {
+      "enabled": false,
+      "floorGB": 20,
+      "targetGB": 40,
+      "dryRun": false
+    }
+  },
+  "creditOriginal": {
+    "urlsFile": "watched-urls.txt",
+    "titleMatchThreshold": 0.6
+  },
+  "scheduler": {
+    "minIntervalMinutes": 90,
+    "maxIntervalMinutes": 150,
+    "activeStartHour": 9,
+    "activeEndHour": 21,
+    "dailyMin": 4,
+    "dailyMax": 5,
+    "rampEnabled": true,
+    "rampProfiles": {
+      "aged": {
+        "days": 6,
+        "startCeiling": 1
+      },
+      "new": {
+        "days": 7,
+        "startCeiling": 2
+      }
+    }
+  },
+  "longform": {
+    "watchPath": "~/Videos/Recordings",
+    "clips": {
+      "enabled": true,
+      "outputDir": "~/Videos/Clips from long videos",
+      "blockSec": 60,
+      "minClips": 3,
+      "minScore": 80
+    },
+    "scoring": {
+      "backend": "main"
+    },
+    "minFloorSeconds": 480,
+    "quietStart": 0,
+    "quietEnd": 5,
+    "checkIntervalMinutes": 15,
+    "stabilityMinutes": 10,
+    "cues": {
+      "start": [],
+      "wrap": []
+    },
+    "floor": {
+      "floorPct": 0.05,
+      "aboveFloorDb": 6,
+      "minCut": 2
+    },
+    "keep": {
+      "pause": 0.4,
+      "loudpct": 0.7,
+      "pad": 0.15,
+      "mincut": 0.3,
+      "mergegap": 0.4
+    },
+    "walkaway": {
+      "noiseDb": -80,
+      "minSec": 15
+    },
+    "jumpcut": {
+      "enabled": false,
+      "zoom": 3,
+      "holdSec": 2.5,
+      "holdMinSec": 1.5,
+      "holdMaxSec": 6,
+      "pauseGapSec": 0.6,
+      "minGapSec": 35,
+      "minScore": 0.75,
+      "leadSec": 0.3,
+      "previewSec": 180,
+      "facecam": {
+        "x": 272,
+        "y": 400
+      }
+    },
+    "reel": {
+      "enabled": false,
+      "peaks": 5,
+      "sliceSec": 3,
+      "protectTailPct": 0.25,
+      "minGapSec": 20,
+      "minScore": 0.5,
+      "order": "chrono"
+    },
+    "gapThreshold": 3,
+    "buffer": 1,
+    "minCut": 0.5,
+    "energySpikeMargin": 6,
+    "energyLocalWindow": 30,
+    "energyBaselinePct": 0.5,
+    "energyMinReaction": 0.4,
+    "scorer": {
+      "enabled": false,
+      "binSize": 3,
+      "motionFps": 2,
+      "replayBufferSec": 60,
+      "pad": 2,
+      "anchors": [
+        [20, 10],
+        [30, 15],
+        [60, 20],
+        [120, 35],
+        [300, 60]
+      ],
+      "weights": {
+        "audio": 1,
+        "motion": 1,
+        "speech": 0.6,
+        "excitement": 2,
+        "replay": 5
+      }
+    },
+    "cta": false
+  }
+}
