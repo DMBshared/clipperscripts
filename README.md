@@ -4,6 +4,30 @@ Turns long recordings into captioned Shorts and edited long-form videos, then po
 
 **Use it for any kind of video, on as many channels as you like.** `channel-1` and `channel-2` in the settings are examples. Rename them, add a third or a twentieth, or keep just one. You tell each channel what it's about and what makes a good clip, in your own words.
 
+## See it work
+
+### Compared with Opus Clip
+
+![Clipper compared with Opus Clip](<demo/Screenshots/07 Compared with Opus Clip.png>)
+
+### Before and after
+
+A raw replay goes in. A captioned vertical Short with a written title comes out.
+
+![Before: the raw replay. After: the finished Short](<demo/Screenshots/02 Before and after.png>)
+
+### One long video, several Shorts
+
+![Three Shorts made from one long video](<demo/Screenshots/06 Three finished shorts.png>)
+
+### Demo videos
+
+- [Replay to Short](<demo/1 - Clipper (replay to short).mp4>)
+- [Long-form edit](<demo/2 - Long-form edit.mp4>)
+- [Long video to Shorts](<demo/3 - Long video to shorts.mp4>)
+
+More screenshots are in the [demo folder](demo/README.md).
+
 ## What it does
 
 ```mermaid
