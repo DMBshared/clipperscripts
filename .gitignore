@@ -46,3 +46,6 @@ node_modules/
 venv/
 _model/
 __pycache__/
+
+# Demo videos and screenshots in demo/ are meant to be committed
+!demo/*.mp4
